@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cosméticos M Y M: productos de belleza, cosméticos y cuidado capilar. Calculadora de precios y ganancias.">
+
+    <title>Cosméticos M Y M - Calculadora de Precios</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO: LOGO Y NAVEGACIÓN -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <div class="brand-logo">Cosméticos M Y M</div>
+
+            <nav class="main-nav" aria-label="Menú principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#productos">Productos</a>
+                <a href="#calculadora">Calculadora</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- IMAGEN PRINCIPAL -->
+        <section id="inicio" class="hero-box">
+
+            <h1>¡Bienvenidos a Cosméticos M Y M!</h1>
+
+            <p>Realza tu belleza, cuida tu cabello y descubre lo mejor para ti.</p>
+
+            <img src="imagenes/portada.jpg"
+                 alt="Productos de belleza y cuidado capilar"
+                 class="hero-image"
+                 onerror="this.style.display='none'">
+
+            <a href="#productos" class="btn">Conoce nuestros productos</a>
+
+        </section>
+
+
+        <!-- SOBRE NOSOTROS -->
+        <section id="nosotros" class="panel">
+
+            <h2>Sobre Nosotros</h2>
+
+            <p>
+                En Cosméticos M Y M nos dedicamos a la comercialización
+                de productos de belleza, cosméticos y cuidado capilar.
+            </p>
+            <p>
+                Nuestro propósito es ofrecer productos de calidad
+                que ayuden a nuestros clientes a cuidar su imagen,
+                resaltar su belleza y sentirse bien consigo mismos.
+            </p>
+            <p>
+                Nos caracterizamos por brindar una atención amable
+                y personalizada.
+            </p>
+
+        </section>
+
+
+        <!-- CATÁLOGO DE PRODUCTOS -->
+        <section id="productos" class="products-block">
+
+            <h2 class="section-heading">Nuestros Productos</h2>
+
+            <div class="products-grid">
+
+                <article class="product-item">
+                    <div class="product-thumb" aria-hidden="true">🧴</div>
+                    <h3>Shampoo Capilar</h3>
+                    <p class="product-summary">
+                        Limpieza y cuidado para mantener el cabello saludable.
+                    </p>
+                    <span class="product-tag">$25.000</span>
+                </article>
+
+                <article class="product-item">
+                    <div class="product-thumb" aria-hidden="true">💆‍♀️</div>
+                    <h3>Crema Capilar</h3>
+                    <p class="product-summary">
+                        Hidratación y suavidad para el cuidado diario del cabello.
+                    </p>
+                    <span class="product-tag">$35.000</span>
+                </article>
+
+                <article class="product-item">
+                    <div class="product-thumb" aria-hidden="true">✨</div>
+                    <h3>Crema Facial</h3>
+                    <p class="product-summary">
+                        Cuidado e hidratación para mantener la piel radiante.
+                    </p>
+                    <span class="product-tag">$45.000</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALCULADORA DE PRECIOS Y GANANCIAS -->
+        <section id="calculadora" class="panel calc-section">
+
+            <h2>Calculadora de Precios y Ganancias</h2>
+
+            <p class="calc-caption">
+                Ingresa los datos para calcular el valor de tus ventas
+                y la ganancia estimada.
+            </p>
+
+            <div class="calc-layout">
+
+                <!-- Sin action/method: el cálculo se hace en el navegador con JavaScript -->
+                <form id="calc-form" class="calc-inputs"
+      method="POST"
+      action="/api/calculadora">
+
+                    <div class="field">
+                        <label for="producto_select">Seleccionar producto</label>
+  <select id="producto_select" name="producto_select">
+    <option value="shampoo">Shampoo Capilar - $25.000</option>
+    <option value="crema_capilar">Crema Capilar - $35.000</option>
+    <option value="crema_facial">Crema Facial - $45.000</option>
+</select>
+                    </div>
+
+                    <div class="field">
+                        <label for="precio_unitario">Precio unitario</label>
+                        <input type="number" id="precio_unitario" name="precio_unitario"
+                               min="0" step="0.01" value="25000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cantidad">Cantidad</label>
+                        <input type="number" id="cantidad" name="cantidad"
+                               min="1" step="1" value="1" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="costo_unitario">Costo unitario</label>
+                        <input type="number" id="costo_unitario" name="costo_unitario"
+                               min="0" step="0.01" value="14000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="descuento_porcentaje">Descuento (%)</label>
+                        <input type="number" id="descuento_porcentaje" name="descuento_porcentaje"
+                               min="0" max="100" step="0.1" value="0">
+                    </div>
+
+                    <div class="calc-actions">
+                        <button type="submit" class="btn">Calcular</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+
+                </form>
+
+
+                <!-- RESULTADOS -->
+                <aside class="calc-outputs" aria-live="polite">
+
+                    <h3>Resultados</h3>
+
+                    <div class="output-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">$0</strong>
+                    </div>
+
+                    <div class="output-row">
+                        <span>Descuento</span>
+                        <strong id="descuento">$0</strong>
+                    </div>
+
+                    <div class="output-row output-total">
+                        <span>Total a cobrar</span>
+                        <strong id="total">$0</strong>
+                    </div>
+
+                    <div class="output-row">
+                        <span>Ganancia estimada</span>
+                        <strong id="ganancia">$0</strong>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONTACTO Y REDES SOCIALES -->
+    <footer id="contacto" class="site-footer">
+
+        <div class="container">
+
+            <h2>Contacto y Redes Sociales</h2>
+
+            <p>Cosméticos M Y M - Belleza y cuidado personal.</p>
+            <p>Correo: <a href="mailto:contacto@cosmeticosmym.com">contacto@cosmeticosmym.com</a></p>
+            <p>Teléfono: <a href="tel:+573000000000">+57 300 000 0000</a></p>
+
+            <div class="social-bar">
+                <!-- Reemplaza estos enlaces por los perfiles reales -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 Cosméticos M Y M. Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
